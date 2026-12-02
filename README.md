@@ -12,27 +12,28 @@ release; see *Scope of this release*.
 
 ## Repository layout
 
-| Path | What it is |
+| File | What it is |
 |---|---|
-| `links.csv` | 168 links x 10 columns: `Source, Destination, DistanceKm, TimeHour, DailyCapacity, Pre20, Pre40, PreTarp, Rec20, Rec40, RecTarp`. |
+| `links.csv` | 168 links x 11 columns: `Source, Destination, DistanceKm, TimeHour, DailyCapacity, Pre20, Pre40, PreTarp, Rec20, Rec40, RecTarp`. |
 | `source_stocks.csv` | 14 rows: `Index, Station, Stock20, Stock40, StockTarp`. |
 | `destination_stocks_budgets.csv` | 12 rows: `Index, Station, Local20, Local40, LocalTarp, BudgetTEU`. |
 | `scenario_weights.csv` | 8 rows: `Scenario, Weight, CapacityMultiplier`. |
 | `demand20.csv`, `demand40.csv`, `demand_tarp.csv` | 12 x 8 matrices without header (destinations x scenarios), in TEU for the container tables and in tarpaulins for the tarpaulin table. |
 | `parameters.json` | Two seven-day stages, shortage and substitution penalties, substitution ratios, tarpaulin weights. |
 | `generateTest.m`, `makeScenarioBatch.m`, `demo_generate_batch.m` | MATLAB demand generator: scenario batches and a small demonstration. |
-| `model/trained_bank.npz` | Frozen bank: `G` (580, 8, 78) affine slopes and `B` (580, 8) intercepts, i.e. 8 scenario heads x 580 planes in 78 features. |
-| `results/rolling_extended.csv` | 1,200 measured batches (3 pools x 400): exhaustive time, screening time, exact checks, selection regret, bound violation, chosen candidate index. |
-| `results/rolling_summary.json` | Per-pool totals, cumulative break-even, checkpoints, means and maxima. |
-| `results/representation*.json`, `results/representation_screening.csv` | Timings of the three evaluation forms and the 60 replayed batches (20 per pool). |
-| `results/gradient_*.json`, `results/gradient_seed*_screening.csv` | Capacity-matched gradient fit: per-seed errors, overestimates and screening replays. |
-| `results/construction.json`, `results/data_meta.json`, `results/additional_audit.json` | Construction timings, instance metadata, dual-model audit values. |
-| `code/verify_paper_numbers.py` | Recomputes every aggregate number of the paper from the files above. |
+| `trained_bank.npz` | Frozen bank: `G` (580, 8, 78) affine slopes and `B` (580, 8) intercepts, i.e. 8 scenario heads x 580 planes in 78 features. |
+| `rolling_extended.csv` | 1,200 measured batches (3 pools x 400): exhaustive time, screening time, exact checks, selection regret, bound violation, chosen candidate index. |
+| `rolling_summary.json` | Per-pool totals, cumulative break-even, checkpoints, means and maxima. |
+| `representation.json`, `representation_screening.csv` | Timings of the three evaluation forms and the 60 replayed batches (20 per pool). |
+| `gradient_results.json`, `gradient_protocol.json`, `gradient_seed*_screening.csv` | Capacity-matched gradient fit: per-seed errors, overestimates and screening replays. |
+| `construction.json`, `data_meta.json`, `additional_audit.json` | Construction timings, instance metadata, dual-model audit values. |
+| `verify_paper_numbers.py` | Recomputes every aggregate number of the paper from the files above. |
+| `LICENSE`, `CITATION.cff`, `SHA256SUMS.txt` | Licence, citation metadata, and SHA-256 manifest of the files above. |
 
 ## Quick check
 
 ```bash
-python code/verify_paper_numbers.py
+python verify_paper_numbers.py
 ```
 
 The script prints each quantity next to its value in the paper and ends with

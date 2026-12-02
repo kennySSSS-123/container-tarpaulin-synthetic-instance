@@ -13,8 +13,8 @@ import json
 import statistics as st
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-RES = ROOT / "results"
+ROOT = Path(__file__).resolve().parent
+RES = ROOT
 
 
 def load_json(name):

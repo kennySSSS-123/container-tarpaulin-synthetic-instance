@@ -1,0 +1,78 @@
+{
+  "pools": [
+    {
+      "pool": 0,
+      "batches": 400,
+      "exact_total_s": 159.44066019999855,
+      "screen_including_offline_s": 85.60878599999296,
+      "first_cumulative_break_even": 192,
+      "checks_mean": 2.0675,
+      "checks_max": 10,
+      "max_regret": 1.1641532182693481e-10,
+      "pool_creation_s": 0.8983864000001631
+    },
+    {
+      "pool": 1,
+      "batches": 400,
+      "exact_total_s": 134.3956116000022,
+      "screen_including_offline_s": 83.73924290000059,
+      "first_cumulative_break_even": 244,
+      "checks_mean": 1.7275,
+      "checks_max": 8,
+      "max_regret": 1.1641532182693481e-10,
+      "pool_creation_s": 0.6793459999998959
+    },
+    {
+      "pool": 2,
+      "batches": 400,
+      "exact_total_s": 166.5144703999954,
+      "screen_including_offline_s": 85.40839970000525,
+      "first_cumulative_break_even": 209,
+      "checks_mean": 1.7325,
+      "checks_max": 6,
+      "max_regret": 1.1641532182693481e-10,
+      "pool_creation_s": 0.6888409999996838
+    }
+  ],
+  "checkpoints": [
+    {
+      "batches": 20,
+      "exact_s": 8.682380700000522,
+      "screen_plus_offline_s": 79.010573999999
+    },
+    {
+      "batches": 100,
+      "exact_s": 41.98277819999885,
+      "screen_plus_offline_s": 80.52106119999735
+    },
+    {
+      "batches": 200,
+      "exact_s": 86.07539270000052,
+      "screen_plus_offline_s": 82.4639800999953
+    },
+    {
+      "batches": 400,
+      "exact_s": 159.44066019999855,
+      "screen_plus_offline_s": 85.60878599999296
+    },
+    {
+      "batches": 800,
+      "exact_s": 293.83627180000076,
+      "screen_plus_offline_s": 90.76557379999349
+    },
+    {
+      "batches": 1200,
+      "exact_s": 460.35074219999615,
+      "screen_plus_offline_s": 97.59151839999868
+    }
+  ],
+  "mean_exact_s": 0.38362561849999677,
+  "mean_screen_s": 0.01584088608333218,
+  "speedup": 24.217434333023114,
+  "total_batches": 1200,
+  "offline_s": 78.58245510000006,
+  "max_regret": 1.1641532182693481e-10,
+  "mean_checks": 1.8425,
+  "max_checks": 10,
+  "exclusions": "Candidate/policy-pool construction, imports, disk output and optional comparison experiments; identical supplied candidate set on both branches. Offline: reproduced 3000 labels and full bank construction."
+}

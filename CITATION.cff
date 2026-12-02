@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these data and records, please cite the paper and this repository."
+title: "Certified amortized dual-bound screening for railway container and tarpaulin allocation: instance, frozen bank and screening records"
+version: "1.0.0"
+year: 2026
+authors:
+  - family-names: Guo
+    given-names: Pengxuan
+  - family-names: Zheng
+    given-names: Mingming
+  - family-names: Guo
+    given-names: Zhida
+repository-code: "https://github.com/kennySSSS-123/container-tarpaulin-synthetic-instance"
+url: "https://github.com/kennySSSS-123/container-tarpaulin-synthetic-instance"
+abstract: "Synthetic instance, frozen dual-supervised support bank and per-batch amortised-screening records for the paper 'Certified Amortized Dual-Bound Screening for Railway Container and Tarpaulin Allocation'. The companion script reproduces the aggregate numbers of the paper."
+keywords:
+  - empty container allocation
+  - railway freight
+  - dual bounds
+  - amortized optimization
+  - certified screening
+license: LicenseRef-Proprietary

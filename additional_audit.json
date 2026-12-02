@@ -1,0 +1,88 @@
+{
+  "dual_mae": 5939.094884451978,
+  "dual_rmse": 13348.688919406624,
+  "dual_max_abs": 96022.70527556434,
+  "dual_over_count": 0,
+  "dual_max_over": -0.0043883356265723705,
+  "bank_G_max_difference": 0.0,
+  "bank_B_max_difference": 0.0,
+  "representation_batches": 60,
+  "representation_selection_mismatches": 0,
+  "representation_max_difference": 5.820766091346741e-11,
+  "sensitivity": [
+    {
+      "candidates": 10,
+      "concentration": 1.0,
+      "checks_mean": 1.0,
+      "exact_s": 0.043555539999942994,
+      "screen_s": 0.006921389999979511,
+      "max_regret": 0.0
+    },
+    {
+      "candidates": 50,
+      "concentration": 1.0,
+      "checks_mean": 1.8,
+      "exact_s": 0.2272697199999584,
+      "screen_s": 0.014269019999983357,
+      "max_regret": 0.0
+    },
+    {
+      "candidates": 100,
+      "concentration": 0.1,
+      "checks_mean": 3.4,
+      "exact_s": 0.45437887000002775,
+      "screen_s": 0.02707666000005702,
+      "max_regret": 3.7369318306446075e-08
+    },
+    {
+      "candidates": 100,
+      "concentration": 1.0,
+      "checks_mean": 1.8,
+      "exact_s": 0.42772240999997846,
+      "screen_s": 0.020592110000097818,
+      "max_regret": 1.1641532182693481e-10
+    },
+    {
+      "candidates": 100,
+      "concentration": 10.0,
+      "checks_mean": 1.5,
+      "exact_s": 0.41426455000005263,
+      "screen_s": 0.015088069999956133,
+      "max_regret": 0.0
+    },
+    {
+      "candidates": 250,
+      "concentration": 1.0,
+      "checks_mean": 2.6,
+      "exact_s": 1.0692000099999404,
+      "screen_s": 0.032562739999957555,
+      "max_regret": 0.0
+    }
+  ],
+  "ablation": [
+    {
+      "planes_per_head": 80,
+      "checks_mean": 4.533333333333333,
+      "screen_s": 0.02147866000001765,
+      "max_regret": 0.0
+    },
+    {
+      "planes_per_head": 160,
+      "checks_mean": 4.133333333333334,
+      "screen_s": 0.01820410666673524,
+      "max_regret": 0.0
+    },
+    {
+      "planes_per_head": 320,
+      "checks_mean": 3.0,
+      "screen_s": 0.017322603333301836,
+      "max_regret": 0.0
+    },
+    {
+      "planes_per_head": 580,
+      "checks_mean": 2.5,
+      "screen_s": 0.020230660000000473,
+      "max_regret": 0.0
+    }
+  ]
+}

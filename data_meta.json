@@ -1,0 +1,19 @@
+{
+  "seed": 20261127,
+  "n_labels": 3000,
+  "splits": [
+    2100,
+    450,
+    450
+  ],
+  "label_seconds": 11.319932699999754,
+  "generation_seconds": 12.983029400000305,
+  "max_label_residual": 1.9184653865522705e-13,
+  "baseline": 710485.3030000008,
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.22621-SP0",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "highs": "1.16.0",
+  "sampling": "600 independently drawn feasible endpoints, 5 convex interpolations each; 40% broad alpha U(0,1), 60% local alpha U(0,.15); grouped 70/15/15 split"
+}

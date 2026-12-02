@@ -1,0 +1,13 @@
+{
+  "architecture": "Eight max-affine heads, each H affine planes and zero plane; exactly equivalent tied ReLU ICNN structure to dual bank. All affine coefficients optimized by Adam; no dual labels or lower-bound constraint. Scenario normalized MSE.",
+  "optimizer": "Adam lr=0.001; minibatch128; max200 epochs; patience30; minimum validation improvement1e-7",
+  "parameters_per_method": 366560,
+  "training": "2100 initial training samples plus all enrichment queries and zero allocation; validation split450; independent test3000",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "timing": "CPU four torch threads for training; not compared as online speedup against LP. Screening diagnostics replay already computed exact values; no runtime claim.",
+  "calibration": "Shift by maximum positive aggregate overestimate on validation only. This is empirical and does not certify global lower bounds."
+}

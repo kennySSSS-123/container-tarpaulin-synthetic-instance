@@ -1,0 +1,20 @@
+{
+  "cached": {
+    "median_s": 0.00816490000011072,
+    "max_difference": 0.0,
+    "coefficients": 366560,
+    "all_archived_max_difference": 0.0
+  },
+  "neural_max": {
+    "median_s": 0.007483650000040143,
+    "max_difference": 0.0,
+    "coefficients": 366560,
+    "all_archived_max_difference": 0.0
+  },
+  "relu_chain": {
+    "median_s": 0.010786999999936597,
+    "max_difference": 0.0,
+    "coefficients": 366560,
+    "all_archived_max_difference": 5.820766091346741e-11
+  }
+}

@@ -1,4 +1,4 @@
-﻿MIT License
+MIT License
 
 Copyright (c) 2026 Mingming Zheng, Pengxuan Guo, Zhida Guo
 
@@ -12,9 +12,6 @@ furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 
-The data files in `inputs/` and the files in `generators/` are released under
-the Creative Commons Attribution 4.0 International License (CC BY 4.0).
-
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
@@ -22,3 +19,14 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+The instance tables (links.csv, source_stocks.csv, destination_stocks_budgets.csv,
+scenario_weights.csv, demand20.csv, demand40.csv, demand_tarp.csv, parameters.json), the frozen
+bank (model/) and the measurement records (results/) are released under the Creative Commons
+Attribution 4.0 International Licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.
+If you use them, please cite the paper and this repository.
+
+The construction and training implementation is not part of this repository. Requests for access
+should be addressed to the corresponding author (2970756129@qq.com).

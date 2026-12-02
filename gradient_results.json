@@ -1,0 +1,134 @@
+[
+  {
+    "seed": 0,
+    "parameters": 366560,
+    "heads": 8,
+    "planes_per_head": 580,
+    "train_decisions": 2424,
+    "validation_decisions": 450,
+    "train_seconds": 12.67174709999972,
+    "epochs": 200,
+    "best_epoch": 192,
+    "scenario_label_seconds": 14.101704199999858,
+    "validation_margin": 47592.032706763304,
+    "test_mae": 5481.404969825494,
+    "test_rmse": 12705.845990350812,
+    "test_max_abs": 161850.85445256764,
+    "test_over_count": 1535,
+    "test_max_over": 53848.65840867837,
+    "shift_over_count": 4,
+    "shift_max_over": 6256.625701915007,
+    "interpolation_raw": {
+      "batches": 30,
+      "mean_checks": 1.0,
+      "max_regret": 207.90423153107986,
+      "violations": 2
+    },
+    "interpolation_validation_shift": {
+      "batches": 30,
+      "mean_checks": 44.9,
+      "max_regret": 0.0,
+      "violations": 0
+    },
+    "mixed_raw": {
+      "batches": 60,
+      "mean_checks": 13.166666666666666,
+      "max_regret": 1678.3138862991473,
+      "violations": 29
+    },
+    "mixed_validation_shift": {
+      "batches": 60,
+      "mean_checks": 100.0,
+      "max_regret": 0.0,
+      "violations": 0
+    }
+  },
+  {
+    "seed": 1,
+    "parameters": 366560,
+    "heads": 8,
+    "planes_per_head": 580,
+    "train_decisions": 2424,
+    "validation_decisions": 450,
+    "train_seconds": 7.926227200000085,
+    "epochs": 139,
+    "best_epoch": 109,
+    "scenario_label_seconds": 14.101704199999858,
+    "validation_margin": 50650.80557027139,
+    "test_mae": 6054.359450695631,
+    "test_rmse": 13011.328844408512,
+    "test_max_abs": 158763.1517629068,
+    "test_over_count": 1762,
+    "test_max_over": 55047.83621345158,
+    "shift_over_count": 5,
+    "shift_max_over": 4397.0306431802455,
+    "interpolation_raw": {
+      "batches": 30,
+      "mean_checks": 1.0333333333333334,
+      "max_regret": 124.45303450897336,
+      "violations": 1
+    },
+    "interpolation_validation_shift": {
+      "batches": 30,
+      "mean_checks": 47.2,
+      "max_regret": 0.0,
+      "violations": 0
+    },
+    "mixed_raw": {
+      "batches": 60,
+      "mean_checks": 15.25,
+      "max_regret": 1801.5220418334939,
+      "violations": 30
+    },
+    "mixed_validation_shift": {
+      "batches": 60,
+      "mean_checks": 100.0,
+      "max_regret": 0.0,
+      "violations": 0
+    }
+  },
+  {
+    "seed": 2,
+    "parameters": 366560,
+    "heads": 8,
+    "planes_per_head": 580,
+    "train_decisions": 2424,
+    "validation_decisions": 450,
+    "train_seconds": 8.731592899999669,
+    "epochs": 124,
+    "best_epoch": 94,
+    "scenario_label_seconds": 14.101704199999858,
+    "validation_margin": 56660.59121093695,
+    "test_mae": 6237.159765698859,
+    "test_rmse": 13376.329767329296,
+    "test_max_abs": 172124.57120695402,
+    "test_over_count": 1758,
+    "test_max_over": 56901.23806768155,
+    "shift_over_count": 1,
+    "shift_max_over": 240.64685674454086,
+    "interpolation_raw": {
+      "batches": 30,
+      "mean_checks": 1.0666666666666667,
+      "max_regret": 0.0,
+      "violations": 0
+    },
+    "interpolation_validation_shift": {
+      "batches": 30,
+      "mean_checks": 51.5,
+      "max_regret": 0.0,
+      "violations": 0
+    },
+    "mixed_raw": {
+      "batches": 60,
+      "mean_checks": 14.9,
+      "max_regret": 1678.3138862991473,
+      "violations": 29
+    },
+    "mixed_validation_shift": {
+      "batches": 60,
+      "mean_checks": 100.0,
+      "max_regret": 0.0,
+      "violations": 0
+    }
+  }
+]

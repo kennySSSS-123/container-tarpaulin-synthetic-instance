@@ -1,64 +1,68 @@
-# Synthetic instance and demand generator for “A Two-Stage Stochastic Allocation Model for Empty Containers and Tarpaulins under Railway Tarpaulin Accumulation”
+# Railway container and tarpaulin allocation — instance, demand generator and screening records
 
-This repository accompanies the paper *“A Two-Stage Stochastic Allocation Model for Empty Containers
-and Tarpaulins under Railway Tarpaulin Accumulation”* (IMDS 2026).
+This repository accompanies
 
-**Status.** The synthetic network instance and the held-out demand generator are released here, so
-that the instance reported in Section 4.1 and the batches used in Section 4.2 can be inspected and
-regenerated. The solver and the experiment scripts that produce Tables 1–8 are being prepared and
-**will be added to this repository upon acceptance of the paper**; a table-by-table reproduction
-guide will ship with them.
+> P. Guo, M. Zheng, Z. Guo, *Certified Amortized Dual-Bound Screening for Railway Container and
+> Tarpaulin Allocation* (2026).
 
-All files are kept in the repository root so that the scripts run without any folder setup: put the
-download in one folder, `cd` into it, and run.
+It contains the synthetic railway instance, the MATLAB demand generator, the frozen
+dual-supervised support bank and the per-batch measurement records needed to check the aggregate
+numbers of the paper. The construction and training implementation is **not** part of this
+release; see *Scope of this release*.
 
-## The instance
+## Repository layout
 
-| Quantity | Value |
+| Path | What it is |
 |---|---|
-| Supply stations | 14 (489 twenty-ft + 129 forty-ft = 747 TEU; 308 tarpaulins) |
-| Demand stations | 12 (42 twenty-ft + 11 forty-ft = 64 TEU of local stock; 135 tarpaulins; 784 TEU of cumulative budgets) |
-| Network totals | 811 TEU and 443 tarpaulins (supply plus local stock) |
-| Links | 168 directed supply–demand links, 7-day planning horizon |
-| Scenarios | 8, with weights summing to 1 |
+| `links.csv` | 168 links x 10 columns: `Source, Destination, DistanceKm, TimeHour, DailyCapacity, Pre20, Pre40, PreTarp, Rec20, Rec40, RecTarp`. |
+| `source_stocks.csv` | 14 rows: `Index, Station, Stock20, Stock40, StockTarp`. |
+| `destination_stocks_budgets.csv` | 12 rows: `Index, Station, Local20, Local40, LocalTarp, BudgetTEU`. |
+| `scenario_weights.csv` | 8 rows: `Scenario, Weight, CapacityMultiplier`. |
+| `demand20.csv`, `demand40.csv`, `demand_tarp.csv` | 12 x 8 matrices without header (destinations x scenarios), in TEU for the container tables and in tarpaulins for the tarpaulin table. |
+| `parameters.json` | Two seven-day stages, shortage and substitution penalties, substitution ratios, tarpaulin weights. |
+| `generateTest.m`, `makeScenarioBatch.m`, `demo_generate_batch.m` | MATLAB demand generator: scenario batches and a small demonstration. |
+| `model/trained_bank.npz` | Frozen bank: `G` (580, 8, 78) affine slopes and `B` (580, 8) intercepts, i.e. 8 scenario heads x 580 planes in 78 features. |
+| `results/rolling_extended.csv` | 1,200 measured batches (3 pools x 400): exhaustive time, screening time, exact checks, selection regret, bound violation, chosen candidate index. |
+| `results/rolling_summary.json` | Per-pool totals, cumulative break-even, checkpoints, means and maxima. |
+| `results/representation*.json`, `results/representation_screening.csv` | Timings of the three evaluation forms and the 60 replayed batches (20 per pool). |
+| `results/gradient_*.json`, `results/gradient_seed*_screening.csv` | Capacity-matched gradient fit: per-seed errors, overestimates and screening replays. |
+| `results/construction.json`, `results/data_meta.json`, `results/additional_audit.json` | Construction timings, instance metadata, dual-model audit values. |
+| `code/verify_paper_numbers.py` | Recomputes every aggregate number of the paper from the files above. |
 
-All quantities are the synthetic instance described in Section 4.1 of the paper. Station labels are
-identifiers and do not report actual inventories.
+## Quick check
 
-## Files
-
-| File | Content |
-|---|---|
-| `source_stocks.csv` | supply stations: `Stock20`, `Stock40` (boxes), `StockTarp` (tarpaulins) |
-| `destination_stocks_budgets.csv` | demand stations: `Local20`, `Local40` (boxes), `LocalTarp` (tarpaulins), `BudgetTEU` (cumulative budget) |
-| `links.csv` | `Source`, `Destination`, `DistanceKm`, `TimeHour`, `DailyCapacity` (boxes/day), and stage prices `Pre20`, `Pre40`, `PreTarp`, `Rec20`, `Rec40`, `RecTarp` (CNY per unit) |
-| `scenario_weights.csv` | `Scenario`, `Weight` (probability), `CapacityMultiplier` |
-| `demand20.csv`, `demand40.csv`, `demand_tarp.csv` | baseline demand, destinations (rows) × scenarios (columns), seven-day totals |
-| `parameters.json` | penalties, substitution caps, budget weights and solver settings |
-| `generateTest.m` | held-out demand generator, reproduced verbatim from the experiment code |
-| `makeScenarioBatch.m` | reads the instance and returns one batch for a given seed |
-| `demo_generate_batch.m` | runs the six seeds of Section 4.2 and prints each batch |
-
-## Regenerating the held-out batches
-
-No toolbox is needed for this part.
-
-```matlab
-cd <this folder>
-demo_generate_batch
+```bash
+python code/verify_paper_numbers.py
 ```
 
-or, for a single batch:
+The script prints each quantity next to its value in the paper and ends with
+`RESULT: all checks passed`. It uses only the Python standard library and does not need the
+construction or training code.
 
-```matlab
-b = makeScenarioBatch(20261012, 32);
-```
+## Scope of this release
 
-Multipliers (Section 4.2): common U(0.85, 1.15), station U(0.90, 1.10), daily U(0.95, 1.05),
-tarpaulin intensity U(0.20, 0.65) per TEU, tarpaulin weather U(1.00, 1.10); container demand is
-rounded, tarpaulin demand rounded upward. The perturbed-demand check reported in Section 4.3 uses
-seed 20261109.
+Released: the instance, the demand generator, the frozen bank, all per-batch screening records and
+the aggregate results.
 
-## License and citation
+Not released: the candidate-level decision tensors, the dual-label generation and adaptive
+enrichment code, the feature-map construction, the gradient-fitting implementation and the
+per-seed checkpoints. These are available from the corresponding author on reasonable request, for
+academic verification.
 
-Data files and code: see `LICENSE` (code MIT, data CC BY 4.0). Please cite the paper.
+The exclusion is deliberate: the released records are sufficient to check every number in the
+paper, while the construction path that produces the bank is not redistributed.
+
+## Citation
+
+If you use these files, please cite the paper and this repository. A `CITATION.cff` file is
+included for GitHub's "Cite this repository" button.
+
+## Licence
+
+The MATLAB generator and the Python script are released under the MIT Licence. The instance
+tables, the frozen bank and the measurement records are released under the Creative Commons
+Attribution 4.0 International Licence (CC BY 4.0). See `LICENSE`.
+
+## Contact
+
+Corresponding author: Mingming Zheng — 2970756129@qq.com.
